@@ -5,6 +5,7 @@ import iw2BotWarfare from "../assets/iw2_botwarfare/bot-warfare-gameplay.webp";
 import iw4BotWarfare from "../assets/iw4_botwarfare/bot-warfare-logo.png";
 import iw5BotWarfare from "../assets/iw5_botwarfare/bot-warfare-logo.png";
 import nuketown from "../assets/splash/mp_4nuketown_ingame.webp";
+import t4Zombies from "../assets/t4_fastfiles/zombie-maps.webp";
 
 interface Props {
   standalone?: boolean;
@@ -34,7 +35,7 @@ const collections = [
     slug: "t4",
     name: "World at War",
     type: "Multiplayer & Zombies",
-    image: "/og/t4-fastfiles-zombie-maps.webp",
+    image: t4Zombies,
     description:
       "Find custom multiplayer and Zombies maps, plus Bot Warfare for multiplayer.",
   },
@@ -76,11 +77,7 @@ const collections = [
         aria-labelledby={`library-${slug}-title`}
       >
         <div class="collection-image">
-          {typeof image === "string" ? (
-            <img src={image} alt="" width="1200" height="630" loading="lazy" />
-          ) : (
-            <Image src={image} alt="" width={640} layout="constrained" />
-          )}
+          <Image src={image} alt="" width={640} layout="constrained" />
         </div>
         <div class="collection-copy">
           <p class="collection-type">
@@ -138,6 +135,32 @@ const collections = [
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
+  }
+  /* Keep an odd final card from sitting alone in half a row. */
+  .collection:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .collection:last-child:nth-child(odd) .collection-image {
+    aspect-ratio: 4;
+  }
+  @media (min-width: 64rem) {
+    /* Five collections: three across, then two wider cards. */
+    .collections {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .collection {
+      grid-column: span 2;
+    }
+    .collection:nth-child(n + 4),
+    .collection:last-child:nth-child(odd) {
+      grid-column: span 3;
+    }
+    /* Match image heights across both rows. */
+    .collection .collection-image,
+    .collection:last-child:nth-child(odd) .collection-image {
+      aspect-ratio: auto;
+      height: 11.5rem;
+    }
   }
   .collection {
     overflow: hidden;

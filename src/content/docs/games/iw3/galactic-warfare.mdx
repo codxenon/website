@@ -7,9 +7,11 @@ shareImage:
 ---
 
 import { Image } from "astro:assets";
+import { Badge } from "@astrojs/starlight/components";
 import banner from "../../../../assets/iw3_galactic_warfare/galactic-warfare-banner.jpg";
 import CatalogDownloads from "../../../../components/CatalogDownloads.astro";
 import MapIssueLink from "../../../../components/MapIssueLink.astro";
+import Steps from "../../../../components/Steps.astro";
 
 <Image
   src={banner}
@@ -29,15 +31,18 @@ Play as the Rebels or the Empire in Call of Duty 4 multiplayer. The Xbox 360 and
 
 Install Call of Duty 4 **TU4** and [CoD Xe](/setup/). Close the game before copying the files.
 
+<Steps>
+
 1. Extract the ZIP into your [Call of Duty 4 content folder](/setup/#game-content-folders). It contains `mods/swm_gw1/` and eight folders under `usermaps/`.
-2. If you already play Galactic Warfare, keep your existing `mods/swm_gw1/scriptdata/` files when prompted. That folder holds editable bot names and waypoints.
-3. Start multiplayer, open **Mods**, and select **Star Wars Mod: Galactic Warfare**.
+2. Start multiplayer, open **Mods**, and select **Star Wars Mod: Galactic Warfare**.
 
    ![Star Wars Mod: Galactic Warfare highlighted in the Mods menu, with its preview and credits](../../../../assets/iw3_galactic_warfare/mods-menu-galactic-warfare.webp)
 
-4. Open **Custom Maps** and press **X** to open **Filter by Tag**. Select **Galactic Warfare**, then choose a map.
+3. Open **Custom Maps** and press <Badge text="X" /> to open **Filter by Tag**. Select **Galactic Warfare**, then choose a map.
 
    ![Galactic Warfare highlighted in the Custom Maps Filter by Tag menu](../../../../assets/iw3_galactic_warfare/custom-maps-galactic-warfare-filter.webp)
+
+</Steps>
 
 ## Included maps
 

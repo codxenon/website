@@ -7,6 +7,7 @@ shareImage:
 ---
 
 import { Badge, LinkButton } from "@astrojs/starlight/components";
+import Steps from "../../../../components/Steps.astro";
 
 ![Bot Warfare artwork for Modern Warfare 3](../../../../assets/iw5_botwarfare/bot-warfare-logo.png)
 
@@ -21,13 +22,21 @@ Bot Warfare adds AI opponents to Modern Warfare 3 multiplayer. You’ll need the
   Download Bot Warfare ZIP
 </LinkButton>
 
+<Steps>
+
 1. Open `_codxe/mods/` inside the ZIP. Copy the `bot_warfare` folder into `mods/` in your [Modern Warfare 3 content folder](/setup/#game-content-folders).
 2. Copy `codxe.json` from the ZIP’s `_codxe/` folder into that content folder, beside `mods/`. If you already have a `codxe.json` there, set `"active_mod": "bot_warfare"` in it.
 
+</Steps>
+
 ## Play with bots
+
+<Steps>
 
 1. Launch Modern Warfare 3 multiplayer and look for `Mod: bot_warfare`.
 2. Start a System Link or private match. Press <Badge text="D-Pad Down" /> to open the Bot Warfare menu and add bots.
+
+</Steps>
 
 ![The Bot Warfare menu in Modern Warfare 3 multiplayer](../../../../assets/iw5_botwarfare/iw5_botwarfare_ingame_menu.webp)
 

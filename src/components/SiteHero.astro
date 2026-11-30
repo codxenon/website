@@ -1,19 +1,15 @@
 ---
 import DefaultHero from "@astrojs/starlight/components/Hero.astro";
 import { LinkButton } from "@astrojs/starlight/components";
+import { Image } from "astro:assets";
+import firingRange from "../assets/home/firing-range.webp";
 
 const isHome = Astro.url.pathname === "/";
 ---
 
 {isHome ? (
   <section class="landing-hero">
-    <img
-      src="/og/iw3-fastfiles-mp_firingrange.webp"
-      alt=""
-      width="2560"
-      height="1440"
-      fetchpriority="high"
-    />
+    <Image src={firingRange} alt="" layout="full-width" priority />
     <div class="intro">
       <p class="platforms">Xbox 360 &amp; Xenia</p>
       <h1 id="_top" data-page-title>

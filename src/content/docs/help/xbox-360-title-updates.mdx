@@ -1,11 +1,11 @@
 ---
-title: "Install Title Updates on Xbox 360"
+title: Install a title update on Xbox 360
 description: Install a CoD Xe-compatible title update on Xbox 360 hardware.
 ---
 
 import { LinkCard } from "@astrojs/starlight/components";
 
-Find the update required by your game. The CoD Xe ZIP includes the updates in its `title-updates` folder.
+Find the update required by your game. CoD Xe client ZIPs also include the updates in `title-updates/<game>/<TU>/`.
 
 <LinkCard
   title="Supported games and title updates"
@@ -15,12 +15,12 @@ Find the update required by your game. The CoD Xe ZIP includes the updates in it
 
 ## Copy the title update
 
-Do not rename the downloaded title update file. Its filename determines where
-it must be installed. The uppercase and lowercase placement rules are
+Don’t rename the title update file. Its filename determines where it must be
+installed. The uppercase and lowercase placement rules are
 documented in the
 [ConsoleMods Xbox 360 Title Updates guide](https://consolemods.org/wiki/Xbox_360:Title_Updates).
 
-### Uppercase TU files
+### Files starting with `TU_`
 
 Copy files beginning with uppercase `TU_` to `Hdd1:\Cache`.
 
@@ -28,7 +28,7 @@ Copy files beginning with uppercase `TU_` to `Hdd1:\Cache`.
 Hdd1:\Cache\<title update file>
 ```
 
-### Lowercase tu files
+### Files starting with `tu`
 
 Copy files beginning with lowercase `tu` to the game's title update content
 folder. Use the Title ID from the compatibility table.
@@ -39,6 +39,4 @@ Hdd1:\Content\0000000000000000\<Title ID>\000B0000\<title update file>
 
 After copying the file, reboot the console before starting the game.
 
-## Next Step
-
-Return to the game or mod guide you were following.
+[Return to Xbox 360 setup](/setup/xbox-360/)

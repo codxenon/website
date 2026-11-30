@@ -1,21 +1,33 @@
 ---
 title: World at War multiplayer maps
-description: Browse and install custom World at War multiplayer maps for Xbox 360 and Xenia.
+description: Download and install custom World at War multiplayer maps on Xbox 360 and Xenia.
 ---
 
+import { LinkCard } from "@astrojs/starlight/components";
 import CatalogDownloads from "../../../../components/CatalogDownloads.astro";
 
-Start with World at War **TU7** and the [current CoD Xe client](/setup/).
+Download individual multiplayer maps ported for Xbox 360 and Xenia. You’ll need the USA / Europe release of World at War with **TU7** and the [current CoD Xe client](/setup/).
 
-## Downloads
+## Install a map
+
+Extract the ZIP into your [World at War content folder](/setup/#game-content-folders). Each map goes in its own folder under `usermaps/`.
+
+If you’re updating a map, move its previous folder out of `usermaps/` before extracting the new ZIP.
+
+## Use Custom Maps
+
+When setting up a System Link or private match, open the map selector, choose **Custom Maps**, and select the map you installed.
+
+## Map downloads
 
 <CatalogDownloads game="t4" mapMode="multiplayer" server:defer>
-  <p slot="fallback">Loading multiplayer map downloads…</p>
+  <p slot="fallback">Loading map downloads…</p>
 </CatalogDownloads>
 
-## Install and play
+## Related
 
-1. Extract the map ZIP into your [World at War content folder](/setup/#game-content-folders). Each map goes in its own folder under `usermaps/`.
-2. Start multiplayer and pick **Custom Maps** when setting up a System Link or private match.
-
-See [Zombies maps](/games/t4/zombies/) for the co-op and solo collection.
+<LinkCard
+  title="Zombies maps"
+  href="/games/t4/zombies/"
+  description="Download team-ported Zombies maps for solo and co-op play."
+/>

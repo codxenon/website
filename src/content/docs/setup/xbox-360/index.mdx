@@ -1,12 +1,11 @@
 ---
 title: Xbox 360 setup
 description: Install CoD Xe on an Xbox 360 with DashLaunch or another plugin loader.
-prev: false
-next: false
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 import CatalogDownloads from "../../../../components/CatalogDownloads.astro";
+import Steps from "../../../../components/Steps.astro";
 
 You’ll need an Xbox 360 that can load unsigned plugins and a copy of a [supported game](/help/compatibility/).
 
@@ -19,11 +18,12 @@ You’ll need an Xbox 360 that can load unsigned plugins and a copy of a [suppor
 ## Set up the plugin
 
 <Aside type="note" title="Install at the drive root">
-  The entire `_codxe` folder goes directly at the **top level of your Xbox 360 hard drive or USB drive**.
-
-In DashLaunch, use `Hdd:\_codxe\codxe.xex` for the hard drive or `Usb:\_codxe\codxe.xex` for a USB drive.
-
+  The entire `_codxe` folder goes directly at the **top level of your Xbox 360
+  hard drive or USB drive**. In DashLaunch, use `Hdd:\_codxe\codxe.xex` for the
+  hard drive or `Usb:\_codxe\codxe.xex` for a USB drive.
 </Aside>
+
+<Steps>
 
 1. Extract the client ZIP on your computer and copy `_codxe` to the drive you’ll use.
 2. In DashLaunch, set a plugin slot to your copied `codxe.xex` and save the configuration. If you use another module loader, configure it to load `codxe.xex` at the dashboard.
@@ -31,6 +31,8 @@ In DashLaunch, use `Hdd:\_codxe\codxe.xex` for the hard drive or `Usb:\_codxe\co
 4. Restart the console. Look for **CoD Xe: Loaded** on the dashboard, then launch your game.
 
    ![Xbox 360 dashboard showing the CoD Xe: Loaded notification](../../../../assets/codxe/xbox-360-codxe-loaded.png)
+
+</Steps>
 
 ## Install maps and mods
 

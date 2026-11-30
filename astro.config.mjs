@@ -16,6 +16,8 @@ export default defineConfig({
     build: {
       // Starlight marks its barrel as side-effect-free. Skip unused components
       // that would otherwise pull the Markdown parser into the Worker bundle.
+      // Starlight's <Steps>, <Tabs> and <FileTree> import that parser too and
+      // break the build; use src/components/Steps.astro for numbered steps.
       rolldownOptions: { experimental: { lazyBarrel: true } },
     },
   },
@@ -75,10 +77,7 @@ export default defineConfig({
       routeMiddleware: ["/src/share-metadata.ts"],
       pagination: false,
       favicon: "/favicon.ico",
-      customCss: [
-        // Relative path to your custom CSS file
-        "./src/styles/custom.css",
-      ],
+      customCss: ["./src/styles/custom.css"],
       social: [
         {
           icon: "github",

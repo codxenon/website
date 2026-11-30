@@ -7,6 +7,7 @@ shareImage:
 ---
 
 import { Badge, LinkButton } from "@astrojs/starlight/components";
+import Steps from "../../../../components/Steps.astro";
 
 ![Bot Warfare artwork for Modern Warfare 2](../../../../assets/iw4_botwarfare/bot-warfare-logo.png)
 
@@ -25,9 +26,13 @@ Extract the ZIP into your [Modern Warfare 2 content folder](/setup/#game-content
 
 ## Load Bot Warfare
 
+<Steps>
+
 1. Launch Modern Warfare 2 multiplayer and open **Mods** from the main menu.
 2. Select **Bot Warfare** (or `bot_warfare`) to load it.
 3. Start a System Link or private match. Press <Badge text="D-Pad Down" /> to open the Bot Warfare menu. Use the movement controls to browse options and jump to select. Press <Badge text="D-Pad Down" /> again to close it.
+
+</Steps>
 
 ![The Bot Warfare menu open during a Modern Warfare 2 multiplayer match](../../../../assets/iw4_botwarfare/iw4_botwarfare_ingame_menu.webp)
 
@@ -35,7 +40,7 @@ Start with a few bots. If the match slows down, lower **Bot awareness quality** 
 
 To rename bots, edit `mods/bot_warfare/scriptdata/botnames.txt` in your Modern Warfare 2 content folder. Put one name on each line.
 
-## Unlock offline loadouts
+## Offline loadouts
 
 From the multiplayer menu, enter `unlockstats` in the CoD Xe console. Check **Barracks** to confirm level 70, then use **Create a Class** to customise your offline loadouts.
 

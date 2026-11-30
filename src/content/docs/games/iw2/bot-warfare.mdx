@@ -7,6 +7,7 @@ shareImage:
 ---
 
 import { Badge, LinkButton } from "@astrojs/starlight/components";
+import Steps from "../../../../components/Steps.astro";
 
 ![An allied bot beside a truck in Call of Duty 2 multiplayer](../../../../assets/iw2_botwarfare/bot-warfare-gameplay.webp)
 
@@ -21,6 +22,8 @@ Bot Warfare adds AI opponents to Call of Duty 2 multiplayer. You’ll need the U
   Download Bot Warfare ZIP
 </LinkButton>
 
+<Steps>
+
 1. Extract the ZIP into your [Call of Duty 2 content folder](/setup/#game-content-folders). The mod should be in `mods/mp_bots/`.
 2. Create `codxe.json` beside the `mods/` folder with the contents below. If you already have a `codxe.json`, set `active_mod` to `mp_bots` in that file.
 
@@ -30,12 +33,18 @@ Bot Warfare adds AI opponents to Call of Duty 2 multiplayer. You’ll need the U
    }
    ```
 
+</Steps>
+
 ## Play with bots
 
+<Steps>
+
 1. Launch Call of Duty 2 multiplayer and host a match.
-2. With the default controls, hold <Badge text="X" /> and click the right stick (<kbd><Badge text="RS" /></kbd>) to open the Bot Warfare menu.
-3. Use <Badge text="LT" /> and <Badge text="RT" /> to move through the menu. Press <Badge text="A" /> to select or <kbd><Badge text="RS" /></kbd> to go back or close the menu.
+2. With the default controls, hold <Badge text="X" /> and click the right stick (<Badge text="RS" />) to open the Bot Warfare menu.
+3. Use <Badge text="LT" /> and <Badge text="RT" /> to move through the menu. Press <Badge text="A" /> to select or <Badge text="RS" /> to go back or close the menu.
 4. Open **Manage bots** to add bots. Use **Teams and difficulty** to adjust how they play.
+
+</Steps>
 
 ![The Manage bots tab showing bot count options and controller prompts](../../../../assets/iw2_botwarfare/manage-bots-menu.webp)
 

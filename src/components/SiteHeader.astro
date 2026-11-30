@@ -1,9 +1,10 @@
 ---
-import Search from "virtual:starlight/components/Search";
-import SocialIcons from "virtual:starlight/components/SocialIcons";
-import ThemeSelect from "virtual:starlight/components/ThemeSelect";
+import Search from "@astrojs/starlight/components/Search.astro";
+import SocialIcons from "@astrojs/starlight/components/SocialIcons.astro";
+import ThemeSelect from "@astrojs/starlight/components/ThemeSelect.astro";
+import { Icon } from "@astrojs/starlight/components";
 
-const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
+const { siteTitle, siteTitleHref, hasSidebar } = Astro.locals.starlightRoute;
 const path = Astro.url.pathname;
 const links = [
   {
@@ -29,7 +30,7 @@ const links = [
 ];
 ---
 
-<div class="site-header">
+<div class:list={["site-header", { "has-site-menu": !hasSidebar }]}>
   <div class="site-brand">
     <a class="wordmark" href={siteTitleHref}>
       <img src="/favicon.ico" alt="" width="24" height="24" />
@@ -59,6 +60,39 @@ const links = [
       <ThemeSelect />
     </div>
   </div>
+  {!hasSidebar && (
+    // Splash pages have no sidebar, so Starlight renders no mobile menu toggle.
+    <>
+      <button
+        class="site-menu-toggle"
+        popovertarget="site-menu"
+        aria-label="Menu"
+      >
+        <Icon name="bars" />
+      </button>
+      <nav id="site-menu" popover aria-label="Main navigation">
+        <ul>
+          {links.map(({ href, label, active }) => (
+            <li>
+              <a
+                href={href}
+                class:list={{ active }}
+                aria-current={path === href ? "page" : undefined}
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="site-menu-footer">
+          <div class="site-menu-socials">
+            <SocialIcons />
+          </div>
+          <ThemeSelect />
+        </div>
+      </nav>
+    </>
+  )}
 </div>
 
 <style>
@@ -120,7 +154,79 @@ const links = [
     display: none;
   }
 
+  .has-site-menu {
+    padding-inline-end: calc(var(--sl-menu-button-size) + var(--sl-nav-gap));
+  }
+  .site-menu-toggle {
+    position: fixed;
+    top: calc((var(--sl-nav-height) - var(--sl-menu-button-size)) / 2);
+    inset-inline-end: var(--sl-nav-pad-x);
+    display: grid;
+    place-items: center;
+    width: var(--sl-menu-button-size);
+    height: var(--sl-menu-button-size);
+    padding: 0.5rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--sl-color-white);
+    color: var(--sl-color-black);
+    box-shadow: var(--sl-shadow-md);
+    cursor: pointer;
+  }
+  :global([data-theme="light"]) .site-menu-toggle {
+    background: var(--sl-color-black);
+    color: var(--sl-color-white);
+  }
+  #site-menu:popover-open {
+    display: block;
+    position: fixed;
+    inset: var(--sl-nav-height) 0 auto;
+    margin: 0;
+    width: auto;
+    padding: 1rem var(--sl-nav-pad-x) 1.25rem;
+    border: 0;
+    border-bottom: 1px solid var(--sl-color-hairline-shade);
+    background: var(--sl-color-bg-nav);
+    color: inherit;
+    box-shadow: var(--sl-shadow-lg);
+  }
+  #site-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  #site-menu li a {
+    display: block;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--sl-color-gray-5);
+    color: var(--sl-color-white);
+    font-size: var(--sl-text-lg);
+    font-weight: 650;
+    text-decoration: none;
+  }
+  #site-menu li a.active {
+    color: var(--sl-color-text-accent);
+  }
+  .site-menu-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .site-menu-socials {
+    display: flex;
+    gap: 1rem;
+  }
+
   @media (min-width: 50rem) {
+    .has-site-menu {
+      padding-inline-end: 0;
+    }
+    .site-menu-toggle,
+    #site-menu {
+      display: none !important;
+    }
     nav {
       display: flex;
       gap: clamp(0.9rem, 2vw, 2rem);

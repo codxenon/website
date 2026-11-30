@@ -1,29 +1,27 @@
 ---
-title: "Call of Duty 4 map downloads"
+title: Call of Duty 4 multiplayer maps
 description: Download and install Call of Duty 4 multiplayer maps on Xbox 360 or Xenia.
 shareImage:
-  path: /og/iw3-fastfiles-mp_firingrange.webp
+  file: ../../../../assets/home/firing-range.webp
   alt: Firing Range running in Call of Duty 4 through CoD Xe
-  width: 2560
-  height: 1440
 ---
 
 import { CardGrid, LinkCard } from "@astrojs/starlight/components";
 import CatalogDownloads from "../../../../components/CatalogDownloads.astro";
 
-Download individual multiplayer maps ported for Xbox 360 and Xenia. You’ll need Call of Duty 4 **TU4** and the [current CoD Xe client](/setup/).
+Download individual multiplayer maps ported for Xbox 360 and Xenia. You’ll need the USA / Europe release of Call of Duty 4 with **TU4** and the [current CoD Xe client](/setup/).
 
 [Jump to map downloads](#map-downloads)
 
 ## Install a map
 
-Extract the ZIP into your [Call of Duty 4 content folder](/setup/#game-content-folders). The map goes inside `usermaps/`. For example, Rust goes in `usermaps/mp_mw2_rust/`.
+Extract the ZIP into your [Call of Duty 4 content folder](/setup/#game-content-folders). Each map goes in its own folder under `usermaps/`. For example, Rust goes in `usermaps/mp_mw2_rust/`.
 
 If you’re updating a map, move its previous folder out of `usermaps/` before extracting the new ZIP.
 
 ## Use Custom Maps
 
-When setting up a System Link or private match, open **Choose Map**, select **Custom Maps**, then choose the map you installed. The browser shows each map’s display title when the package includes one.
+When setting up a System Link or private match, open **Choose Map**, choose **Custom Maps**, and select the map you installed. The browser shows each map’s display title when the package includes one.
 
 <details>
 <summary>Show the Custom Maps browser</summary>
@@ -38,7 +36,7 @@ When setting up a System Link or private match, open **Choose Map**, select **Cu
   <p slot="fallback">Loading map downloads…</p>
 </CatalogDownloads>
 
-## Related mods
+## Related
 
 <CardGrid>
   <LinkCard

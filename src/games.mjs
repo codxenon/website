@@ -1,4 +1,4 @@
-// Games with a curated map or mod collection in the preview.
+// Games with a page under /games/. Others are listed for compatibility only.
 export const publishedGames = ["iw2", "iw3", "t4", "iw4", "iw5"];
 
 export const games = [
@@ -7,7 +7,7 @@ export const games = [
     title: "Call of Duty 2 (IW2)",
     titleId: "415607D1",
     mediaId: "7FD5641C",
-    disc: "http://redump.org/disc/13281/",
+    disc: "https://redump.org/disc/13281/",
     updates: [
       {
         label: "TU3",
@@ -18,10 +18,10 @@ export const games = [
   },
   {
     id: "ngl",
-    title: "Call of Duty 3",
+    title: "Call of Duty 3 (NGL)",
     titleId: "415607E1",
     mediaId: "2E07093A",
-    disc: "https://redump.info/disc/12479/",
+    disc: "https://redump.org/disc/12479/",
     updates: [
       {
         label: "TU3",
@@ -35,7 +35,7 @@ export const games = [
     title: "Call of Duty 4: Modern Warfare (IW3)",
     titleId: "415607E6",
     mediaId: "15E8CF88",
-    disc: "http://redump.org/disc/12660/",
+    disc: "https://redump.org/disc/12660/",
     updates: [
       {
         label: "TU4",
@@ -49,7 +49,7 @@ export const games = [
     title: "007: Quantum of Solace",
     titleId: "415607FF",
     mediaId: "06DD88A0",
-    disc: "http://redump.org/disc/12335/",
+    disc: "https://redump.org/disc/12335/",
     updates: [
       {
         label: "TU2",
@@ -63,7 +63,7 @@ export const games = [
     title: "Call of Duty: World at War (T4)",
     titleId: "4156081C",
     mediaId: "17723718",
-    disc: "http://redump.org/disc/11816/",
+    disc: "https://redump.org/disc/11816/",
     updates: [
       {
         label: "TU7",
@@ -74,10 +74,10 @@ export const games = [
   },
   {
     id: "iw4",
-    title: "Call of Duty: Modern Warfare 2",
+    title: "Call of Duty: Modern Warfare 2 (IW4)",
     titleId: "41560817",
     mediaId: "2C8C0267",
-    disc: "http://redump.org/disc/11809/",
+    disc: "https://redump.org/disc/11809/",
     updates: [
       {
         label: "TU6",
@@ -96,7 +96,7 @@ export const games = [
     title: "Call of Duty: Black Ops (T5)",
     titleId: "41560855",
     mediaId: "0AEB2159",
-    disc: "http://redump.org/disc/16718/",
+    disc: "https://redump.org/disc/16718/",
     updates: [
       {
         label: "TU11",
@@ -110,7 +110,7 @@ export const games = [
     title: "Call of Duty: Modern Warfare 3 (IW5)",
     titleId: "415608CB",
     mediaId: "30775D59",
-    disc: "http://redump.org/disc/37074/",
+    disc: "https://redump.org/disc/37074/",
     updates: [
       {
         label: "TU24",

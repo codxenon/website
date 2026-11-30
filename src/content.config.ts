@@ -17,22 +17,9 @@ export const collections = {
     schema: docsSchema({
       extend: ({ image }) =>
         z.object({
-          // Share an imported image or artwork already in public/og.
+          // Social preview artwork; defaults to /og-image.png.
           shareImage: z
-            .union([
-              z.object({
-                file: image(),
-                alt: z.string().min(1),
-              }),
-              z.object({
-                path: z
-                  .string()
-                  .regex(/^\/og\/[a-z0-9/_-]+\.(?:png|jpe?g|webp)$/i),
-                alt: z.string().min(1),
-                width: z.number().int().positive().default(1200),
-                height: z.number().int().positive().default(630),
-              }),
-            ])
+            .object({ file: image(), alt: z.string().min(1) })
             .optional(),
         }),
     }),

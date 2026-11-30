@@ -2,25 +2,25 @@
 title: World at War Zombies maps
 description: Download and install custom Zombies maps for World at War on Xbox 360 and Xenia.
 shareImage:
-  path: /og/t4-fastfiles-zombie-maps.webp
+  file: ../../../../assets/t4_fastfiles/zombie-maps.webp
   alt: A custom Zombies map running in World at War through CoD Xe
 ---
 
 import CatalogDownloads from "../../../../components/CatalogDownloads.astro";
 
-These are Zombies maps curated for Xbox 360 and Xenia. You’ll need a USA / Europe copy of World at War with **TU7** and the [current CoD Xe client](/setup/).
+Download individual Zombies maps ported for Xbox 360 and Xenia. You’ll need the USA / Europe release of World at War with **TU7** and the [current CoD Xe client](/setup/).
 
-[Jump to map downloads](#available-maps)
+[Jump to map downloads](#map-downloads)
 
 ## Install a map
 
-Extract the ZIP into the [World at War content folder](/setup/#game-content-folders). The ZIP supplies `usermaps` and the map folder inside it.
+Extract the ZIP into your [World at War content folder](/setup/#game-content-folders). Each map goes in its own folder under `usermaps/`.
 
-When updating manually, move the previous copy of that map out of `usermaps` before extracting the new version.
+If you’re updating a map, move its previous folder out of `usermaps/` before extracting the new ZIP.
 
 ## Use Custom Maps
 
-Launch World at War and open **Custom Maps** from the Zombies map selector. Choose the map you installed.
+Launch World at War Zombies, open the map selector, choose **Custom Maps**, and select the map you installed.
 
 <details>
 <summary>Show the Custom Maps browser</summary>
@@ -29,7 +29,7 @@ Launch World at War and open **Custom Maps** from the Zombies map selector. Choo
 
 </details>
 
-## Available maps
+## Map downloads
 
 <CatalogDownloads game="t4" mapMode="zombies" server:defer>
   <p slot="fallback">Loading map downloads…</p>

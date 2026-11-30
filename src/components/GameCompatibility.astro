@@ -1,31 +1,37 @@
 ---
 import { games } from "../games.mjs";
-import InlineDownload from "./inline-download.astro";
+import InlineDownload from "./InlineDownload.astro";
 ---
 
 <table>
   <thead>
     <tr>
-      <th>Game</th>
-      <th>Title ID</th>
-      <th>Media ID</th>
-      <th>Title update</th>
-      <th>Modes</th>
+      <th scope="col">Game</th>
+      <th scope="col">Title ID</th>
+      <th scope="col">Media ID</th>
+      <th scope="col">Title update</th>
+      <th scope="col">Modes</th>
     </tr>
   </thead>
   <tbody>
-    {games.flatMap((g) =>
-      g.updates.map((update) => (
+    {games.flatMap((game) =>
+      game.updates.map((update, index) => (
         <tr>
-          <td>{g.title}</td>
-          <td>
-            <code>{g.titleId}</code>
-          </td>
-          <td>
-            <a href={g.disc}>
-              <code>{g.mediaId}</code>
-            </a>
-          </td>
+          {index === 0 && (
+            <>
+              <th scope="row" rowspan={game.updates.length}>
+                {game.title}
+              </th>
+              <td rowspan={game.updates.length}>
+                <code>{game.titleId}</code>
+              </td>
+              <td rowspan={game.updates.length}>
+                <a href={game.disc}>
+                  <code>{game.mediaId}</code>
+                </a>
+              </td>
+            </>
+          )}
           <td>
             <InlineDownload href={update.url} label={update.label} />
           </td>
@@ -35,3 +41,13 @@ import InlineDownload from "./inline-download.astro";
     )}
   </tbody>
 </table>
+
+<style>
+  [rowspan] {
+    vertical-align: top;
+  }
+  /* Rows continuing a spanned game start mid-table, so keep normal padding. */
+  tr:not(:has(> th)) > td:first-child {
+    padding-inline-start: 1rem;
+  }
+</style>
